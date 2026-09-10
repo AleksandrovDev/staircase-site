@@ -55,15 +55,6 @@ export const advantages = [
 	{ title: 'Гарантия качества', text: 'Контроль на каждом этапе — от замера до сдачи' },
 ] as const;
 
-export const gallery = [
-	{ src: '/images/gallery-1.jpg', alt: 'Современный дом с террасой', tag: 'Терраса' },
-	{ src: '/images/gallery-2.jpg', alt: 'Интерьер с лестницей', tag: 'Интерьер' },
-	{ src: '/images/gallery-3.jpg', alt: 'Частный дом с крыльцом', tag: 'Крыльцо' },
-	{ src: '/images/gallery-4.jpg', alt: 'Вилла с бассейном', tag: 'Перила' },
-	{ src: '/images/gallery-5.jpg', alt: 'Светлый интерьер', tag: 'Лестница' },
-	{ src: '/images/gallery-6.jpg', alt: 'Загородный дом', tag: 'Крыльцо' },
-] as const;
-
 export const prices = [
 	{ name: 'Ступени из ДПК', from: '3 500', unit: '₽ / шт.' },
 	{ name: 'Лестница (металлокаркас + ДПК)', from: '85 000', unit: '₽' },
