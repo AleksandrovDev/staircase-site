@@ -1,0 +1,70 @@
+---
+import { nav, site } from '../data/site';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-stone-200/80 bg-white/90 backdrop-blur-md">
+	<div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+		<a href="/" class="group flex items-center gap-2.5">
+			<span
+				class="flex size-9 items-center justify-center rounded-lg bg-brand-900 text-sm font-bold text-brand-100"
+				aria-hidden="true"
+			>
+				S
+			</span>
+			<span class="font-semibold tracking-tight text-ink group-hover:text-brand-700">{site.name}</span>
+		</a>
+
+		<nav aria-label="Основная навигация" class="hidden lg:block">
+			<ul class="flex items-center gap-1">
+				{
+					nav.map((item) => (
+						<li>
+							<a
+								href={item.href}
+								class:list={[
+									'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+									currentPath.startsWith(item.href)
+										? 'bg-brand-100 text-brand-900'
+										: 'text-stone-600 hover:bg-stone-100 hover:text-ink',
+								]}
+							>
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<a
+			href={`tel:${site.phone.replace(/\D/g, '')}`}
+			class="hidden shrink-0 rounded-full bg-brand-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700 sm:inline-block"
+		>
+			{site.phone}
+		</a>
+	</div>
+
+	<nav aria-label="Мобильная навигация" class="border-t border-stone-100 lg:hidden">
+		<ul class="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 py-2 text-sm">
+			{
+				nav.map((item) => (
+					<li class="shrink-0">
+						<a
+							href={item.href}
+							class:list={[
+								'block rounded-full px-3 py-1.5 font-medium whitespace-nowrap transition-colors',
+								currentPath.startsWith(item.href)
+									? 'bg-brand-900 text-white'
+									: 'bg-stone-100 text-stone-600',
+							]}
+						>
+							{item.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+</header>

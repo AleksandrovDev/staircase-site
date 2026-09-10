@@ -1,0 +1,33 @@
+---
+import { gallery } from '../data/site';
+---
+
+<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+	{
+		gallery.map((item, i) => (
+			<figure
+				class:list={[
+					'group relative overflow-hidden rounded-2xl bg-stone-200',
+					i === 0 && 'sm:col-span-2 sm:row-span-2',
+				]}
+			>
+				<img
+					src={item.src}
+					alt={item.alt}
+					class:list={[
+						'w-full object-cover transition duration-500 group-hover:scale-105',
+						i === 0 ? 'aspect-[16/10] sm:aspect-auto sm:h-full sm:min-h-[420px]' : 'aspect-[4/3]',
+					]}
+					loading="lazy"
+					width="800"
+					height="600"
+				/>
+				<figcaption
+					class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-stone-950/80 to-transparent px-4 py-4 text-sm font-medium text-white opacity-0 transition group-hover:opacity-100"
+				>
+					{item.tag}
+				</figcaption>
+			</figure>
+		))
+	}
+</div>

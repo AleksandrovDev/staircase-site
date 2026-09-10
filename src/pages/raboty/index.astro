@@ -1,0 +1,22 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Gallery from '../../components/Gallery.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+---
+
+<Layout title="Работы" description="Примеры выполненных работ — лестницы, крыльца и перила из ДПК">
+	<div class="max-w-2xl">
+		<h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Наши работы</h1>
+		<p class="mt-4 text-lg text-muted">
+			Реальные проекты: лестницы, крыльца, террасы и перила для частных домов и дачных участков.
+		</p>
+	</div>
+
+	<div class="mt-10">
+		<Gallery />
+	</div>
+
+	<div class="mt-14">
+		<CtaBanner />
+	</div>
+</Layout>

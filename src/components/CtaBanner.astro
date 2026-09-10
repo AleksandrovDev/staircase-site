@@ -1,0 +1,31 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="relative overflow-hidden rounded-2xl bg-brand-900 px-6 py-10 text-center sm:px-10 sm:py-14">
+	<div
+		class="pointer-events-none absolute inset-0 opacity-20"
+		style="background: radial-gradient(circle at 30% 50%, #b8864a, transparent 60%)"
+		aria-hidden="true"
+	></div>
+	<div class="relative">
+		<h2 class="text-2xl font-bold text-white sm:text-3xl">Бесплатный замер и расчёт</h2>
+		<p class="mx-auto mt-3 max-w-lg text-brand-200">
+			Приедем на объект, снимем размеры и подготовим смету в течение 24 часов
+		</p>
+		<div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+			<a
+				href={`tel:${site.phone.replace(/\D/g, '')}`}
+				class="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand-900 transition hover:bg-brand-100"
+			>
+				Позвонить: {site.phone}
+			</a>
+			<a
+				href="/ceny/"
+				class="inline-flex items-center rounded-full border border-brand-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
+			>
+				Смотреть цены
+			</a>
+		</div>
+	</div>
+</section>

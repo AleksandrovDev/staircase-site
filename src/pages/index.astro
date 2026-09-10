@@ -1,17 +1,108 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Gallery from '../components/Gallery.astro';
+import { site, services, advantages } from '../data/site';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title={site.tagline} fullWidth>
+	<section class="relative flex min-h-[70vh] items-end overflow-hidden">
+		<img
+			src="/images/hero.jpg"
+			alt=""
+			class="absolute inset-0 h-full w-full object-cover"
+			width="1600"
+			height="900"
+		/>
+		<div
+			class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/40 to-stone-950/20"
+			aria-hidden="true"
+		></div>
+		<div class="relative mx-auto w-full max-w-6xl px-4 pb-16 pt-32 sm:px-6 sm:pb-20">
+			<p class="text-sm font-semibold uppercase tracking-widest text-brand-200">ДПК · Металлокаркас</p>
+			<h1 class="mt-3 max-w-2xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+				Лестницы и крыльцо,<br class="hidden sm:block" /> которые служат десятилетиями
+			</h1>
+			<p class="mt-5 max-w-xl text-lg text-stone-200">
+				Изготовление и монтаж под ключ — от проекта до финальной установки на вашем участке.
+			</p>
+			<div class="mt-8 flex flex-col gap-3 sm:flex-row">
+				<a
+					href="/ceny/"
+					class="inline-flex items-center justify-center rounded-full bg-brand-500 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-600"
+				>
+					Узнать стоимость
+				</a>
+				<a
+					href="/raboty/"
+					class="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
+				>
+					Смотреть работы
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+		<div class="max-w-2xl">
+			<h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Наши услуги</h2>
+			<p class="mt-3 text-muted">
+				Полный цикл работ: проектирование, сварка каркаса, обшивка ДПК и монтаж на объекте.
+			</p>
+		</div>
+		<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+			{
+				services.map((service) => (
+					<ServiceCard
+						href={service.href}
+						title={service.title}
+						description={service.description}
+						image={service.image}
+					/>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="bg-brand-50">
+		<div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+			<h2 class="text-center text-2xl font-bold tracking-tight sm:text-3xl">Почему выбирают нас</h2>
+			<div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+				{
+					advantages.map((item) => (
+						<div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-stone-200/60">
+							<div
+								class="mb-4 flex size-10 items-center justify-center rounded-xl bg-brand-100 text-brand-700"
+								aria-hidden="true"
+							>
+								<svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+								</svg>
+							</div>
+							<h3 class="font-semibold">{item.title}</h3>
+							<p class="mt-2 text-sm text-muted">{item.text}</p>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+		<div class="mb-10 flex items-end justify-between gap-4">
+			<div>
+				<h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Наши работы</h2>
+				<p class="mt-2 text-muted">Реальные проекты для частных домов и дач</p>
+			</div>
+			<a href="/raboty/" class="hidden shrink-0 text-sm font-semibold text-brand-700 hover:text-brand-900 sm:block">
+				Все работы →
+			</a>
+		</div>
+		<Gallery />
+	</section>
+
+	<section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20">
+		<CtaBanner />
+	</section>
+</Layout>

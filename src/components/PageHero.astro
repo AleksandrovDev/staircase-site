@@ -1,0 +1,24 @@
+---
+interface Props {
+	title: string;
+	description: string;
+	image: string;
+}
+
+const { title, description, image } = Astro.props;
+---
+
+<section class="relative -mx-4 overflow-hidden sm:-mx-6 sm:rounded-2xl">
+	<img
+		src={image}
+		alt=""
+		class="absolute inset-0 h-full w-full object-cover"
+		width="1200"
+		height="500"
+	/>
+	<div class="absolute inset-0 bg-gradient-to-r from-stone-950/85 via-stone-950/60 to-stone-950/30" aria-hidden="true"></div>
+	<div class="relative px-6 py-16 sm:px-10 sm:py-20">
+		<h1 class="max-w-xl text-3xl font-bold tracking-tight text-white sm:text-4xl">{title}</h1>
+		<p class="mt-4 max-w-lg text-lg text-stone-200">{description}</p>
+	</div>
+</section>
